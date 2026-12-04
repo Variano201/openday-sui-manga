@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MANGA — Mostra & Guida Interattiva | Open Day</title>
+  <title>MANGA 101 — Guida per Principianti | Open Day</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --washi: #f7f4ed;
-      --card: #fffdf9;
-      --ink: #1b1b1e;
-      --ink-muted: #5b5b63;
-      --vermilion: #c82333;
-      --vermilion-soft: rgba(200, 35, 51, 0.1);
-      --gold: #b88b3a;
-      --line: rgba(27, 27, 30, 0.12);
-      --shadow-soft: 0 12px 30px rgba(27, 27, 30, 0.06);
+      --bg: #f6f4ef;
+      --paper: #ffffff;
+      --ink: #111111;
+      --ink-soft: #4a4a4a;
+      --accent: #e60033;
+      --accent-dark: #b30027;
+      --yellow: #ffd60a;
+      --border: 3px solid #111111;
+      --shadow: 5px 5px 0px #111111;
+      --shadow-sm: 3px 3px 0px #111111;
     }
 
     * {
@@ -33,13 +34,24 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--washi);
+      background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.55;
       overflow-x: hidden;
+      background-image: radial-gradient(#11111120 1px, transparent 1px);
+      background-size: 14px 14px;
     }
 
-    /* Barra avanzamento sottile in alto */
+    .phone-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+      padding-bottom: 90px;
+    }
+
     .progress-bar {
       position: fixed;
       top: 0;
@@ -47,149 +59,116 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      height: 3px;
-      background: rgba(27, 27, 30, 0.08);
-      z-index: 1200;
+      height: 5px;
+      background: #ddd;
+      z-index: 1000;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--vermilion);
-      transition: width 0.12s ease-out;
+      background: var(--accent);
+      transition: width 0.1s ease-out;
     }
 
-    .phone-wrapper {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--washi);
-      position: relative;
-      padding-bottom: 92px;
-      box-shadow: 0 0 50px rgba(27, 27, 30, 0.08);
-    }
-
-    /* Header editoriale */
     header {
       position: sticky;
       top: 0;
-      z-index: 1000;
-      background: rgba(247, 244, 237, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      padding: 14px 20px;
+      z-index: 900;
+      background: var(--paper);
+      border-bottom: var(--border);
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 1.55rem;
-      letter-spacing: 3px;
+      font-family: 'Bangers', cursive;
+      font-size: 1.7rem;
+      letter-spacing: 1.5px;
       color: var(--ink);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .hanko-seal {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border: 1.5px solid var(--vermilion);
-      color: var(--vermilion);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .logo span {
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 8px;
+      border: 2px solid var(--ink);
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+
+    .badge-openday {
       font-size: 0.72rem;
       font-weight: 800;
-      border-radius: 3px;
-    }
-
-    .open-pill {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--vermilion);
-      border: 1px solid rgba(200, 35, 51, 0.35);
-      background: var(--vermilion-soft);
+      background: var(--yellow);
+      border: 2px solid var(--ink);
       padding: 4px 10px;
       border-radius: 999px;
+      box-shadow: 2px 2px 0 var(--ink);
     }
 
-    /* Hero elegante */
-    .hero {
-      padding: 38px 22px 30px;
-      border-bottom: 1px solid var(--line);
+    section {
+      padding: 24px 18px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
       position: relative;
+      margin-bottom: 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .vertical-kanji {
-      position: absolute;
-      right: 20px;
-      top: 28px;
-      writing-mode: vertical-rl;
-      font-size: 0.85rem;
-      letter-spacing: 8px;
-      color: rgba(27, 27, 30, 0.18);
-      font-weight: 700;
-      user-select: none;
-      animation: gentleDrift 5s ease-in-out infinite;
+    .panel:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0px var(--ink);
     }
 
-    @keyframes gentleDrift {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-
-    .kicker {
+    .narrator-tag {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
       font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--vermilion);
-      margin-bottom: 10px;
-      display: block;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.65rem;
-      font-weight: 700;
-      line-height: 1.04;
-      color: var(--ink);
-      margin-bottom: 14px;
-      max-width: 90%;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--vermilion);
+      font-family: 'Bangers', cursive;
+      font-size: 2.7rem;
+      line-height: 1.02;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
     }
 
     h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      line-height: 1.12;
-      color: var(--ink);
+      font-family: 'Bangers', cursive;
+      font-size: 2rem;
+      letter-spacing: 0.8px;
+      line-height: 1.1;
       margin-bottom: 10px;
     }
 
     h3 {
-      font-size: 1.02rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      color: var(--ink);
       margin-bottom: 6px;
     }
 
     p {
-      font-size: 0.94rem;
-      color: var(--ink-muted);
+      font-size: 0.96rem;
+      color: var(--ink-soft);
       margin-bottom: 12px;
     }
 
@@ -197,54 +176,56 @@
       color: var(--ink);
     }
 
-    .hero-link {
+    .hero {
+      background: var(--paper);
+      border-bottom: var(--border);
+      padding: 32px 20px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sfx-float {
+      position: absolute;
+      right: 12px;
+      top: 14px;
+      font-family: 'Bangers', cursive;
+      font-size: 2.3rem;
+      color: var(--accent);
+      opacity: 0.22;
+      transform: rotate(12deg);
+      pointer-events: none;
+      user-select: none;
+      animation: pulseSfx 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseSfx {
+      0%, 100% { transform: rotate(12deg) scale(1); }
+      50% { transform: rotate(15deg) scale(1.08); }
+    }
+
+    .hero-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      padding: 13px 22px;
-      background: var(--ink);
-      color: var(--card);
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      border-radius: 6px;
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-
-    .hero-link:hover, .hero-link:active {
-      background: var(--vermilion);
-      transform: translateY(-2px);
-    }
-
-    /* Sezioni & Card Editorial */
-    section {
-      padding: 22px 18px;
-    }
-
-    .editorial-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px 20px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .chapter-label {
-      font-size: 0.7rem;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
       font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-      display: block;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 14px 20px;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-top: 8px;
+      transition: transform 0.15s ease;
     }
 
-    /* Griglia 2x2 Caratteristiche */
+    .hero-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
     .feature-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -253,260 +234,120 @@
     }
 
     .feature-box {
-      background: var(--washi);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px 12px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .feature-box:hover {
-      transform: translateY(-3px);
-      border-color: var(--vermilion);
+      background: var(--bg);
+      border: 2.5px solid var(--ink);
+      padding: 12px;
     }
 
     .feature-box .emoji {
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .feature-box strong {
       display: block;
-      font-size: 0.85rem;
-      color: var(--ink);
-      margin-bottom: 3px;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
     }
 
     .feature-box span {
-      font-size: 0.77rem;
-      color: var(--ink-muted);
-      line-height: 1.38;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      line-height: 1.3;
       display: block;
     }
 
-    /* ANATOMIA TAVOLA CON LINEE CINETICHE */
-    .anatomy-stage {
-      background: #fbf9f5;
-      border: 1px solid rgba(27, 27, 30, 0.2);
-      border-radius: 12px;
-      height: 245px;
-      position: relative;
-      margin: 14px 0;
-      overflow: hidden;
-    }
-
-    .anatomy-slash {
-      position: absolute;
-      inset: -40%;
-      background: repeating-conic-gradient(
-        from 0deg at 78% 72%,
-        transparent 0deg 3.5deg,
-        rgba(27, 27, 30, 0.2) 3.5deg 4.8deg,
-        transparent 4.8deg 9deg,
-        rgba(27, 27, 30, 0.32) 9deg 10deg
-      );
-      -webkit-mask-image: radial-gradient(circle at 78% 72%, transparent 18%, black 52%);
-      mask-image: radial-gradient(circle at 78% 72%, transparent 18%, black 52%);
-      transition: all 0.3s ease;
-      pointer-events: none;
-    }
-
-    .anatomy-slash.speedlines-active {
-      background: repeating-conic-gradient(
-        from 0deg at 78% 72%,
-        transparent 0deg 3deg,
-        rgba(200, 35, 51, 0.55) 3deg 4.5deg,
-        transparent 4.5deg 8deg,
-        rgba(27, 27, 30, 0.65) 8deg 9.5deg
-      );
-      animation: speedPulse 0.45s infinite alternate ease-in-out;
-    }
-
-    @keyframes speedPulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.06); }
-    }
-
-    .anatomy-bubble {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      background: #fff;
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
-      border-radius: 20px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.78rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .anatomy-sfx {
-      position: absolute;
-      bottom: 22px;
-      left: 18px;
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-style: italic;
-      font-size: 2.2rem;
-      color: var(--vermilion);
-      transform: rotate(-8deg);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .anatomy-hero-silhouette {
-      position: absolute;
-      bottom: -4px;
-      right: 26px;
-      font-size: 5.2rem;
-      animation: gentleDrift 3.5s ease-in-out infinite;
-    }
-
-    .highlight-zoom {
-      transform: scale(1.16) !important;
-      z-index: 5;
-    }
-
-    .hotspot {
-      position: absolute;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--vermilion);
+    .reading-demo {
+      background: #181818;
       color: #fff;
-      border: 2px solid #fff;
-      font-weight: 800;
-      font-size: 0.82rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(200, 35, 51, 0.35);
-      transition: transform 0.2s ease;
-      z-index: 6;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 22px;
     }
 
-    .hotspot:active {
-      transform: scale(0.9);
+    .reading-demo h2 {
+      color: var(--yellow);
     }
 
-    .anatomy-info {
-      background: var(--washi);
-      border-left: 3px solid var(--vermilion);
-      border-radius: 0 8px 8px 0;
-      padding: 12px 14px;
-      font-size: 0.85rem;
-      color: var(--ink);
-      min-height: 66px;
+    .reading-demo p {
+      color: #d4d4d4;
+      font-size: 0.88rem;
     }
 
-    /* SIMULATORE LETTURA DESTRA -> SINISTRA */
     .manga-page-sim {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 16px 0;
-      perspective: 800px;
+      gap: 10px;
+      margin: 14px 0;
     }
 
     .sim-panel {
-      background: var(--washi);
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 10px;
+      background: #fff;
+      color: var(--ink);
+      border: 2.5px solid #fff;
+      padding: 14px 10px;
       text-align: center;
       cursor: pointer;
       position: relative;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       opacity: 0.55;
-      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .sim-panel.active {
       opacity: 1;
       transform: scale(1.03);
-      border-color: var(--vermilion);
-      background: #fff;
-      box-shadow: 0 6px 18px rgba(200, 35, 51, 0.14);
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px var(--accent);
     }
 
     .sim-panel.done {
-      opacity: 1;
-      border-color: #2e7d32;
-      background: #edf7ed;
-      transform: rotateY(360deg);
-    }
-
-    .sim-panel.shake {
-      animation: shakeAnim 0.35s ease;
-      border-color: var(--vermilion);
-    }
-
-    @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      opacity: 0.9;
+      background: #eaffea;
     }
 
     .sim-step-badge {
       position: absolute;
-      top: -9px;
-      right: -7px;
-      background: var(--ink);
+      top: -10px;
+      right: -8px;
+      background: var(--accent);
       color: #fff;
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       width: 24px;
       height: 24px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      border: 2px solid var(--ink);
     }
 
     .sim-panel p {
       color: var(--ink);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       margin: 6px 0 0;
     }
 
-    .sim-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
     .sim-feedback {
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--vermilion);
+      color: var(--yellow);
+      text-align: center;
+      min-height: 22px;
     }
 
-    .reset-sim-btn {
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* TIMELINE STORIA */
     .timeline {
-      border-left: 1.5px solid rgba(27, 27, 30, 0.25);
+      border-left: 3px solid var(--ink);
       margin-left: 8px;
-      padding-left: 18px;
-      margin-top: 12px;
+      padding-left: 16px;
     }
 
     .timeline-item {
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .timeline-item:last-child {
@@ -517,58 +358,55 @@
       content: "";
       position: absolute;
       left: -23px;
-      top: 6px;
-      width: 9px;
-      height: 9px;
-      background: var(--vermilion);
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border: 2.5px solid var(--ink);
       border-radius: 50%;
     }
 
     .timeline-year {
-      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 1px;
+      font-size: 0.8rem;
+      color: var(--accent);
       text-transform: uppercase;
-      color: var(--vermilion);
-      margin-bottom: 2px;
     }
 
-    /* FILTRI GENERI (TUTTI VISIBILI A CAPO) */
     .genre-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .tab-btn {
       flex: 1 1 auto;
       text-align: center;
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.78rem;
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      padding: 8px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
     }
 
     .tab-btn.active {
-      background: var(--vermilion);
-      color: #fff;
-      border-color: var(--vermilion);
+      background: var(--ink);
+      color: var(--yellow);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
     }
 
     .genre-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
+      background: var(--paper);
+      border: var(--border);
+      box-shadow: var(--shadow);
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: var(--shadow-soft);
       transition: transform 0.25s ease;
     }
 
@@ -580,143 +418,65 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       margin-bottom: 8px;
     }
 
     .genre-tag {
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--vermilion-soft);
-      color: var(--vermilion);
-      white-space: nowrap;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0;
-      background: var(--washi);
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-    }
-
-    .stat-item label {
-      display: flex;
-      justify-content: space-between;
       font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--ink-muted);
+      font-weight: 800;
       text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .stat-bar {
-      height: 5px;
-      background: rgba(27, 27, 30, 0.1);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .stat-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: var(--vermilion);
+      padding: 3px 8px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
     }
 
     .examples-box {
-      background: var(--washi);
-      border-left: 2.5px solid var(--gold);
-      border-radius: 0 8px 8px 0;
+      background: var(--bg);
+      border-left: 4px solid var(--accent);
       padding: 8px 12px;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       margin-top: 10px;
-      color: var(--ink-muted);
     }
 
-    .examples-box strong {
-      color: var(--ink);
-    }
-
-    /* QUIZ + TESSERA EDITORIALE */
     .quiz-option {
       display: block;
       width: 100%;
       text-align: left;
-      background: var(--washi);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 13px 14px;
+      background: var(--bg);
+      border: 2.5px solid var(--ink);
+      padding: 12px 14px;
       margin-bottom: 10px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .quiz-option:hover, .quiz-option:active {
-      border-color: var(--vermilion);
-      background: #fff;
-      transform: translateX(3px);
+    .quiz-option:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
     }
 
-    .manga-pass {
+    .quiz-result {
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      padding: 14px;
+      margin-top: 12px;
       display: none;
-      margin-top: 16px;
-      background: var(--ink);
-      color: #fff;
-      border-radius: 14px;
-      padding: 18px;
-      border-top: 4px solid var(--vermilion);
-      box-shadow: 0 14px 28px rgba(27, 27, 30, 0.18);
-      animation: softFadeUp 0.45s ease;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    @keyframes softFadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    .pass-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .pass-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 1.3rem;
-      letter-spacing: 1px;
-      color: #fff;
-    }
-
-    .pass-rank {
-      background: var(--vermilion);
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-
-    /* Animazione Reveal allo scroll */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(28px);
+      transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.visible {
@@ -724,7 +484,6 @@
       transform: translateY(0);
     }
 
-    /* Navigazione inferiore */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -732,31 +491,33 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(255, 253, 249, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
+      background: var(--paper);
+      border-top: var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      z-index: 1050;
+      z-index: 950;
     }
 
     .bottom-nav a {
       text-decoration: none;
-      color: var(--ink-muted);
+      color: var(--ink);
       text-align: center;
       padding: 10px 4px;
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-right: 2px solid var(--ink);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      transition: color 0.2s ease;
     }
 
-    .bottom-nav a:active, .bottom-nav a:hover {
-      color: var(--vermilion);
+    .bottom-nav a:last-child {
+      border-right: none;
+    }
+
+    .bottom-nav a:active {
+      background: var(--yellow);
     }
 
     .bottom-nav span {
@@ -771,398 +532,239 @@
   </div>
 
   <div class="phone-wrapper">
-    <!-- HEADER -->
     <header>
-      <div class="logo">MANGA <span class="hanko-seal">漫</span></div>
-      <div class="open-pill">Open Day</div>
+      <div class="logo">MANGA <span>101</span></div>
+      <div class="badge-openday">Open Day</div>
     </header>
 
-    <!-- HERO -->
     <div class="hero">
-      <div class="vertical-kanji">日本漫画案内</div>
-      <span class="kicker">Guida Introduttiva • Mostra Scolastica</span>
-      <h1>L'arte del <em>manga</em> spiegata semplice.</h1>
+      <div class="sfx-float">ドン!!</div>
+      <div class="narrator-tag">Benvenuto nel mondo dei fumetti giapponesi</div>
+      <h1>NON HAI MAI LETTO UN MANGA?</h1>
       <p>
-        Pensata per chi non ne ha mai letto uno: in <strong>3 minuti</strong> scoprirai cos'è, dove è nato, come si legge e quale genere fa per te.
+        Nessun problema! In <strong>3 minuti</strong> scoprirai cos'è, da dove arriva, perché si legge al contrario e quale genere fa per te.
       </p>
-      <a href="#cose" class="hero-link">Inizia il percorso →</a>
+      <a href="#cose" class="hero-btn">INIZIA A SFOGLIARE ↓</a>
     </div>
 
-    <!-- SEZIONE 1: COS'È UN MANGA -->
     <section id="cose">
-      <div class="editorial-card reveal">
-        <span class="chapter-label">Capitolo 01 • Le Basi</span>
-        <h2>Cos'è un manga?</h2>
+      <div class="panel reveal">
+        <div class="narrator-tag">Capitolo 01 • Le Basi</div>
+        <h2>COS'È UN MANGA?</h2>
         <p>
-          In Giappone la parola <strong>"Manga"</strong> (漫画) significa letteralmente <em>"immagini in movimento"</em>. Indica tutti i fumetti nati in Giappone, rivolti a lettori di ogni età.
+          In Giappone la parola <strong>"Manga"</strong> significa letteralmente <em>"immagini in movimento"</em> o <em>"disegni spensierati"</em>. Per i giapponesi indica qualsiasi fumetto, ma nel resto del mondo identifica i fumetti nati in Giappone.
+        </p>
+        <p>
+          A differenza dei fumetti occidentali (come Marvel o Topolino), i manga hanno uno stile unico e regole tutte loro:
         </p>
 
         <div class="feature-grid">
           <div class="feature-box">
             <span class="emoji">🖤</span>
             <strong>Bianco e Nero</strong>
-            <span>Stampati su carta leggera per uscire ogni settimana a prezzi accessibili.</span>
+            <span>Stampati su carta economica per uscire ogni settimana a prezzi bassi.</span>
           </div>
           <div class="feature-box">
             <span class="emoji">👀</span>
             <strong>Espressività</strong>
-            <span>Occhi grandi e simboli visivi per trasmettere emozioni forti.</span>
+            <span>Occhi grandi, linee cinetiche e simboli per mostrare emozioni forti.</span>
           </div>
           <div class="feature-box">
-            <span class="emoji">✍️</span>
-            <strong>Un Solo Autore</strong>
-            <span>Il <em>Mangaka</em> cura storia e tavole dall'inizio fino alla fine.</span>
+            <span class="emoji">📖</span>
+            <strong>Storie Complete</strong>
+            <span>Hanno un inizio, uno sviluppo e una fine scritti dallo stesso autore.</span>
           </div>
           <div class="feature-box">
             <span class="emoji">🎬</span>
             <strong>Manga vs Anime</strong>
-            <span>Il <em>Manga</em> è il fumetto su carta; l'<em>Anime</em> è la serie animata.</span>
+            <span>Il <em>Manga</em> è il fumetto su carta; l'<em>Anime</em> è il cartone animato tratto da esso.</span>
           </div>
         </div>
       </div>
 
-      <!-- ANATOMIA TAVOLA CON LINEE CINETICHE -->
-      <div class="editorial-card reveal">
-        <span class="chapter-label">Capitolo 02 • Anatomia</span>
-        <h2>Come è fatta una pagina?</h2>
-        <p>Tocca i <strong>3 indicatori rossi</strong> nella tavola per scoprire i codici visivi del fumetto giapponese:</p>
-
-        <div class="anatomy-stage">
-          <div class="anatomy-slash" id="anatSlash"></div>
-          <div class="anatomy-bubble" id="anatBubble">"Non mollerò mai!"</div>
-          <div class="anatomy-sfx" id="anatSfx">GOOO!!</div>
-          <div class="anatomy-hero-silhouette">🥷</div>
-
-          <button class="hotspot" style="top: 14px; right: 165px;" onclick="showAnatomy(1)">1</button>
-          <button class="hotspot" style="bottom: 65px; left: 25px;" onclick="showAnatomy(2)">2</button>
-          <button class="hotspot" style="top: 95px; left: 135px;" onclick="showAnatomy(3)">3</button>
-        </div>
-
-        <div class="anatomy-info" id="anatomyInfo">
-          👆 Tocca uno dei numeri (1, 2 o 3) per evidenziare l'elemento sulla tavola.
-        </div>
-      </div>
-
-      <!-- SIMULATORE LETTURA DESTRA -> SINISTRA -->
-      <div class="editorial-card reveal">
-        <span class="chapter-label">Capitolo 03 • Senso di Lettura</span>
-        <h2>Si legge da destra a sinistra</h2>
+      <div class="reading-demo reveal">
+        <div class="narrator-tag" style="background: var(--accent);">Prova tu stesso!</div>
+        <h2>SI LEGGE DA DESTRA A SINISTRA</h2>
         <p>
-          I manga si sfogliano al contrario rispetto ai libri occidentali. Tocca le vignette nell'ordine corretto partendo da <strong>in alto a destra</strong>:
+          Tocca le vignette nell'ordine corretto in cui le leggerebbe un giapponese (partendo da in alto a destra):
         </p>
 
         <div class="manga-page-sim">
           <div class="sim-panel" data-order="2" onclick="checkPanel(this)">
             <span class="sim-step-badge">?</span>
             <div style="font-size: 1.6rem;">😲</div>
-            <p>"2°: Poi vai a sinistra!"</p>
+            <p>"Cos'è questo libro?"</p>
           </div>
           <div class="sim-panel active" data-order="1" onclick="checkPanel(this)">
             <span class="sim-step-badge">?</span>
             <div style="font-size: 1.6rem;">👋</div>
-            <p>"1°: Inizia da qui!"</p>
+            <p>"Ciao! Inizia da qui!"</p>
           </div>
           <div class="sim-panel" data-order="4" onclick="checkPanel(this)">
             <span class="sim-step-badge">?</span>
-            <div style="font-size: 1.6rem;">🏆</div>
-            <p>"4°: Pagina completata!"</p>
+            <div style="font-size: 1.6rem;">🔥</div>
+            <p>"Ora sai leggere i manga!"</p>
           </div>
           <div class="sim-panel" data-order="3" onclick="checkPanel(this)">
             <span class="sim-step-badge">?</span>
-            <div style="font-size: 1.6rem;">⬇️</div>
-            <p>"3°: Scendi in basso a destra"</p>
+            <div style="font-size: 1.6rem;">💡</div>
+            <p>"Si legge al contrario!"</p>
           </div>
         </div>
 
-        <div class="sim-footer">
-          <div class="sim-feedback" id="simFeedback">Tocca la vignetta n° 1</div>
-          <button class="reset-sim-btn" onclick="resetSim()">Ricomincia ↻</button>
-        </div>
+        <div class="sim-feedback" id="simFeedback">Tocca la vignetta in alto a destra (n° 1)</div>
       </div>
     </section>
 
-    <!-- SEZIONE 2: DOVE È NATO -->
     <section id="storia" style="padding-top: 0;">
-      <div class="editorial-card reveal">
-        <span class="chapter-label">Capitolo 04 • Origini</span>
-        <h2>Dove è nato?</h2>
+      <div class="panel reveal">
+        <div class="narrator-tag">Capitolo 02 • Le Origini</div>
+        <h2>DOVE È NATO?</h2>
         <p>
-          Il manga nasce in <strong>Giappone</strong>, unendo l'antica tradizione dei rotoli illustrati all'influenza del cinema moderno.
+          Il manga nasce in <strong>Giappone</strong> e affonda le radici in una tradizione artistica antica di secoli, mescolata poi con l'arte moderna.
         </p>
 
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-year">XII Secolo • Le Pergamene</div>
-            <p style="margin-bottom: 0;">I monaci buddisti disegnavano animali che imitavano gli umani su rotoli di carta (<em>Chōjū-giga</em>), considerati i primi antenati dei manga.</p>
+            <p style="margin-bottom: 0;">I monaci buddisti disegnavano animali che si comportavano come umani su rotoli di carta (<em>Chōjū-giga</em>), considerati i primi antenati dei manga.</p>
           </div>
           <div class="timeline-item">
-            <div class="timeline-year">1814 • Nasce il termine "Manga"</div>
-            <p style="margin-bottom: 0;">Il pittore <strong>Katsushika Hokusai</strong> pubblica gli <em>Hokusai Manga</em>, quaderni di schizzi sulla vita quotidiana in Giappone.</p>
+            <div class="timeline-year">1814 • Nasce il termine</div>
+            <p style="margin-bottom: 0;">Il celebre pittore <strong>Katsushika Hokusai</strong> pubblica gli <em>Hokusai Manga</em>, raccolte di schizzi sulla vita quotidiana in Giappone.</p>
           </div>
           <div class="timeline-item">
             <div class="timeline-year">1947 • Il Manga Moderno</div>
-            <p style="margin-bottom: 0;"><strong>Osamu Tezuka</strong> (il "Dio del Manga") introduce inquadrature cinematografiche e personaggi dagli occhi grandi.</p>
+            <p style="margin-bottom: 0;"><strong>Osamu Tezuka</strong> (il "Dio del Manga", creatore di <em>Astro Boy</em>) introduce inquadrature cinematografiche e gli iconici occhi grandi.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SEZIONE 3: GLI STILI E I GENERI -->
     <section id="generi" style="padding-top: 0;">
       <div class="reveal">
-        <span class="chapter-label">Capitolo 05 • Generi & Stili</span>
-        <h2>Gli stili principali</h2>
-        <p>Seleziona una categoria per esplorare i diversi generi narrativi:</p>
+        <div class="narrator-tag">Capitolo 03 • Scegli la tua storia</div>
+        <h2>GLI STILI PRINCIPALI</h2>
+        <p>Non esiste un solo tipo di manga. Filtra i generi qui sotto per scoprire le differenze:</p>
 
         <div class="genre-tabs">
-          <button class="tab-btn active" onclick="filterGenres('all', this)">Tutti (8)</button>
+          <button class="tab-btn active" onclick="filterGenres('all', this)">Tutti</button>
           <button class="tab-btn" onclick="filterGenres('shonen', this)">Shōnen</button>
           <button class="tab-btn" onclick="filterGenres('shojo', this)">Shōjo</button>
           <button class="tab-btn" onclick="filterGenres('isekai', this)">Isekai</button>
           <button class="tab-btn" onclick="filterGenres('fantasy', this)">Fantasy</button>
           <button class="tab-btn" onclick="filterGenres('dark', this)">Dark Fantasy</button>
           <button class="tab-btn" onclick="filterGenres('seinen', this)">Seinen</button>
-          <button class="tab-btn" onclick="filterGenres('spokon', this)">Spokon</button>
-          <button class="tab-btn" onclick="filterGenres('slice', this)">Slice of Life</button>
         </div>
 
-        <!-- SHONEN -->
         <div class="genre-card" data-genre="shonen">
           <div class="genre-header">
-            <h3>⚔️ Shōnen (Azione & Avventura)</h3>
-            <span class="genre-tag">Ragazzi</span>
+            <h3>⚔️ SHŌNEN (Azione & Avventura)</h3>
+            <span class="genre-tag">Per ragazzi</span>
           </div>
           <p>
-            Il genere più conosciuto al mondo. Racconta di <strong>amicizia, allenamento, battaglie epiche e determinazione</strong> per realizzare un grande sogno.
+            È il genere più famoso al mondo. Parla di <strong>amicizia, impegno e superamento dei propri limiti</strong>. Il protagonista ha un grande sogno e affronta sfide sempre più difficili.
           </p>
-          <div class="stats-row">
-            <div class="stat-item">
-              <label><span>Azione</span><span>95%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
-            </div>
-            <div class="stat-item">
-              <label><span>Adrenalina</span><span>90%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div>
-            </div>
-          </div>
           <div class="examples-box">
-            <strong>Esempi:</strong> Dragon Ball, One Piece, Naruto, My Hero Academia, Demon Slayer.
+            <strong>Esempi famosi:</strong> Dragon Ball, One Piece, Naruto, My Hero Academia, Demon Slayer.
           </div>
         </div>
 
-        <!-- SHOJO -->
         <div class="genre-card" data-genre="shojo">
           <div class="genre-header">
-            <h3>🌸 Shōjo (Amore & Sentimenti)</h3>
-            <span class="genre-tag">Ragazze</span>
+            <h3>🌸 SHŌJO (Sentimenti & Relazioni)</h3>
+            <span class="genre-tag">Per ragazze</span>
           </div>
           <p>
-            Storie incentrate sulle <strong>relazioni umane, i primi amori, l'amicizia e la crescita emotiva</strong>, spesso ambientate a scuola o con tocchi magici.
+            Storie incentrate sulle <strong>emozioni, i primi amori, l'amicizia e la crescita personale</strong>, spesso ambientate tra i banchi di scuola o in mondi magici.
           </p>
-          <div class="stats-row">
-            <div class="stat-item">
-              <label><span>Emozione</span><span>95%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
-            </div>
-            <div class="stat-item">
-              <label><span>Romanticismo</span><span>90%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div>
-            </div>
-          </div>
           <div class="examples-box">
-            <strong>Esempi:</strong> Sailor Moon, Nana, Fruits Basket, Kimi ni Todoke.
+            <strong>Esempi famosi:</strong> Sailor Moon, Nana, Fruits Basket, Kimi ni Todoke.
           </div>
         </div>
 
-        <!-- ISEKAI -->
         <div class="genre-card" data-genre="isekai">
           <div class="genre-header">
-            <h3>🌀 Isekai ("Un altro mondo")</h3>
-            <span class="genre-tag">Mondi Paralleli</span>
+            <h3>🌀 ISEKAI ("Un altro mondo")</h3>
+            <span class="genre-tag">Tendenza</span>
           </div>
           <p>
-            Il protagonista viene <strong>trasportato o reincarnato in un altro mondo</strong>, spesso con dinamiche simili ai videogiochi RPG (livelli, abilità, gilde).
+            Il protagonista, spesso una persona comune del nostro mondo, viene <strong>trasportato o reincarnato in un universo parallelo</strong> (spesso simile a un videogioco RPG con magie e mostri).
           </p>
-          <div class="stats-row">
-            <div class="stat-item">
-              <label><span>Avventura</span><span>88%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:88%"></div></div>
-            </div>
-            <div class="stat-item">
-              <label><span>Stile RPG</span><span>95%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
-            </div>
-          </div>
           <div class="examples-box">
-            <strong>Esempi:</strong> Sword Art Online, Re:Zero, Vita da Slime.
+            <strong>Esempi famosi:</strong> Sword Art Online, Re:Zero, Vita da Slime.
           </div>
         </div>
 
-        <!-- FANTASY -->
         <div class="genre-card" data-genre="fantasy">
           <div class="genre-header">
-            <h3>🐉 Fantasy (Magia & Scoperta)</h3>
-            <span class="genre-tag">Magico</span>
+            <h3>🐉 FANTASY (Magia & Meraviglia)</h3>
+            <span class="genre-tag">Immaginazione</span>
           </div>
           <p>
-            Mondi incantati con <strong>elfi, draghi, incantesimi e viaggi leggendari</strong>, centrati sul senso di meraviglia e sull'esplorazione.
+            Mondi incantati popolati da <strong>elfi, draghi, maghi e regni antichi</strong>. L'accento è sull'esplorazione, la scoperta e il senso di meraviglia.
           </p>
-          <div class="stats-row">
-            <div class="stat-item">
-              <label><span>Magia</span><span>95%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
-            </div>
-            <div class="stat-item">
-              <label><span>Atmosfera</span><span>85%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div>
-            </div>
-          </div>
           <div class="examples-box">
-            <strong>Esempi:</strong> Frieren - Oltre la fine del viaggio, Fairy Tail, Delicious in Dungeon.
+            <strong>Esempi famosi:</strong> Frieren - Oltre la fine del viaggio, Fairy Tail, The Ancient Magus' Bride.
           </div>
         </div>
 
-        <!-- DARK FANTASY -->
         <div class="genre-card" data-genre="dark">
           <div class="genre-header">
-            <h3>🩸 Dark Fantasy (Cupo & Drammatico)</h3>
+            <h3>🩸 DARK FANTASY (Oscuro & Drammatico)</h3>
             <span class="genre-tag">Intenso</span>
           </div>
           <p>
-            Unisce elementi fantastici a <strong>atmosfere cupe, horror e drammatiche</strong>, con sfide ad alta tensione e scelte difficili.
+            Unisce elementi fantastici a un'atmosfera <strong>cupa, spietata e horror</strong>. I protagonisti lottano per la sopravvivenza contro mostri terribili e dilemmi morali.
           </p>
-          <div class="stats-row">
-            <div class="stat-item">
-              <label><span>Tensione</span><span>98%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:98%"></div></div>
-            </div>
-            <div class="stat-item">
-              <label><span>Oscurità</span><span>95%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
-            </div>
-          </div>
           <div class="examples-box">
-            <strong>Esempi:</strong> L'Attacco dei Giganti, Jujutsu Kaisen, Chainsaw Man, Berserk.
+            <strong>Esempi famosi:</strong> L'Attacco dei Giganti, Berserk, Jujutsu Kaisen, Chainsaw Man.
           </div>
         </div>
 
-        <!-- SEINEN -->
         <div class="genre-card" data-genre="seinen">
           <div class="genre-header">
-            <h3>🧠 Seinen (Maturo & Psicologico)</h3>
+            <h3>🧠 SEINEN (Maturo & Psicologico)</h3>
             <span class="genre-tag">Adulti</span>
           </div>
           <p>
-            Trame approfondite, <strong>thriller psicologici, fantascienza o drammi storici</strong> rivolti a un pubblico più adulto.
+            Pensato per un pubblico più adulto. Affronta <strong>temi complessi, thriller psicologici, storia o filosofia</strong> con trame profonde e realistiche.
           </p>
-          <div class="stats-row">
-            <div class="stat-item">
-              <label><span>Trama</span><span>96%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:96%"></div></div>
-            </div>
-            <div class="stat-item">
-              <label><span>Realismo</span><span>85%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div>
-            </div>
-          </div>
           <div class="examples-box">
-            <strong>Esempi:</strong> Death Note, Vinland Saga, Monster, Tokyo Ghoul.
-          </div>
-        </div>
-
-        <!-- SPOKON -->
-        <div class="genre-card" data-genre="spokon">
-          <div class="genre-header">
-            <h3>🏀 Spokon (Sport & Squadra)</h3>
-            <span class="genre-tag">Sport</span>
-          </div>
-          <p>
-            Storie dedicate allo <strong>sport (pallavolo, basket, calcio, boxe)</strong> dove crescita individuale e gioco di squadra sono centrali.
-          </p>
-          <div class="stats-row">
-            <div class="stat-item">
-              <label><span>Ritmo</span><span>95%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
-            </div>
-            <div class="stat-item">
-              <label><span>Squadra</span><span>92%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:92%"></div></div>
-            </div>
-          </div>
-          <div class="examples-box">
-            <strong>Esempi:</strong> Haikyu!!, Slam Dunk, Blue Lock.
-          </div>
-        </div>
-
-        <!-- SLICE OF LIFE -->
-        <div class="genre-card" data-genre="slice">
-          <div class="genre-header">
-            <h3>☕ Slice of Life (Vita Quotidiana)</h3>
-            <span class="genre-tag">Quotidiano</span>
-          </div>
-          <p>
-            Racconti legati alla <strong>vita di tutti i giorni</strong>, alla scuola, all'umorismo o alle piccole abitudini quotidiane.
-          </p>
-          <div class="stats-row">
-            <div class="stat-item">
-              <label><span>Relax</span><span>95%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
-            </div>
-            <div class="stat-item">
-              <label><span>Umorismo</span><span>85%</span></label>
-              <div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div>
-            </div>
-          </div>
-          <div class="examples-box">
-            <strong>Esempi:</strong> Spy x Family, Yotsuba&!, La via del grembiule.
+            <strong>Esempi famosi:</strong> Death Note, Monster, Vinland Saga, Tokyo Ghoul.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SEZIONE 4: QUIZ CON TESSERA -->
     <section id="quiz" style="padding-top: 0;">
-      <div class="editorial-card reveal">
-        <span class="chapter-label">Capitolo 06 • Consiglio di Lettura</span>
-        <h2>Quale manga fa per te?</h2>
-        <p>Scegli ciò che ti incuriosisce di più per ricevere un suggerimento:</p>
+      <div class="panel reveal">
+        <div class="narrator-tag">Capitolo 04 • Test Rapido</div>
+        <h2>QUALE MANGA FA PER TE?</h2>
+        <p>Scegli cosa ti attira di più in una storia:</p>
 
-        <button class="quiz-option" onclick="generatePass('shonen')">
-          🔥 Sfide epiche, amicizia e grandi obiettivi!
+        <button class="quiz-option" onclick="showRecommendation('shonen')">
+          🔥 Battaglie epiche, lavoro di squadra e tanta energia!
         </button>
-        <button class="quiz-option" onclick="generatePass('dark')">
-          🌑 Misteri, colpi di scena e atmosfere intense!
+        <button class="quiz-option" onclick="showRecommendation('dark')">
+          🌑 Misteri oscuri, colpi di scena e tensione altissima!
         </button>
-        <button class="quiz-option" onclick="generatePass('isekai')">
-          🎮 Mondi paralleli e avventure stile RPG!
+        <button class="quiz-option" onclick="showRecommendation('isekai')">
+          🎮 Ritrovarsi in un mondo magico stile videogioco!
         </button>
-        <button class="quiz-option" onclick="generatePass('spokon')">
-          ⚡ Sport, allenamento e spirito di squadra!
-        </button>
-        <button class="quiz-option" onclick="generatePass('slice')">
-          😂 Ironia e momenti di vita quotidiana!
+        <button class="quiz-option" onclick="showRecommendation('shojo')">
+          💖 Emozioni, amicizie vere e storie romantiche!
         </button>
 
-        <div class="manga-pass" id="mangaPass">
-          <div class="pass-header">
-            <div class="pass-title">SCHEDA LETTORE</div>
-            <div class="pass-rank" id="passRank">PROFILO</div>
-          </div>
-          <h3 id="passGenreTitle" style="color: #fff; margin-bottom: 6px;"></h3>
-          <p id="passDesc" style="color: #d5d5de; font-size: 0.86rem; margin-bottom: 10px;"></p>
-          <div style="background: rgba(255,255,255,0.08); padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--vermilion); font-size: 0.84rem;">
-            <strong>📖 Primo volume consigliato:</strong> <span id="passBook" style="color: #ffd166; font-weight: 800;"></span>
-          </div>
-        </div>
+        <div class="quiz-result" id="quizResult"></div>
       </div>
     </section>
 
-    <!-- BARRA NAVIGAZIONE INFERIORE -->
     <nav class="bottom-nav">
-      <a href="#cose"><span>📖</span>Basi</a>
-      <a href="#storia"><span>⛩️</span>Storia</a>
-      <a href="#generi"><span>🗂️</span>Generi</a>
-      <a href="#quiz"><span>🎫</span>Consiglio</a>
+      <a href="#cose"><span>📖</span>Cos'è</a>
+      <a href="#storia"><span>⛩️</span>Origini</a>
+      <a href="#generi"><span>⚡</span>Generi</a>
+      <a href="#quiz"><span>🎯</span>Quiz</a>
     </nav>
   </div>
 
@@ -1170,41 +772,20 @@
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const progress = (scrollTop / docHeight) * 100;
       document.getElementById('progressFill').style.width = progress + '%';
     });
 
+    const revealElements = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    function showAnatomy(num) {
-      const bubble = document.getElementById('anatBubble');
-      const sfx = document.getElementById('anatSfx');
-      const slash = document.getElementById('anatSlash');
-
-      bubble.classList.remove('highlight-zoom');
-      sfx.classList.remove('highlight-zoom');
-      slash.classList.remove('speedlines-active');
-
-      const notes = {
-        1: "💬 <strong>Il Balloon (Nuvola):</strong> Contiene i dialoghi, da leggere seguendo l'ordine da destra a sinistra.",
-        2: "💥 <strong>Onomatopee (SFX):</strong> Effetti sonori disegnati nella scena per rendere più vivo ciò che accade.",
-        3: "⚡ <strong>Linee Cinetiche (Speedlines):</strong> Raggi convergenti che guidano lo sguardo e suggeriscono velocità e movimento."
-      };
-
-      if (num === 1) bubble.classList.add('highlight-zoom');
-      if (num === 2) sfx.classList.add('highlight-zoom');
-      if (num === 3) slash.classList.add('speedlines-active');
-
-      document.getElementById('anatomyInfo').innerHTML = notes[num];
-    }
+    revealElements.forEach(el => observer.observe(el));
 
     let currentStep = 1;
     function checkPanel(element) {
@@ -1220,88 +801,54 @@
         if (currentStep <= 4) {
           const nextPanel = document.querySelector(`.sim-panel[data-order="${currentStep}"]`);
           nextPanel.classList.add('active');
-          feedback.textContent = `Bene! Ora tocca la vignetta n° ${currentStep}`;
+          feedback.textContent = `Bravo! Ora tocca la vignetta n° ${currentStep}`;
         } else {
-          feedback.textContent = "🎉 Ottimo! Hai completato l'ordine di lettura!";
+          feedback.textContent = "🎉 Perfetto! Hai letto la pagina da destra a sinistra!";
         }
       } else if (order > currentStep) {
-        element.classList.remove('shake');
-        void element.offsetWidth;
-        element.classList.add('shake');
-        feedback.textContent = `❌ Ancora no: cerca prima la vignetta n° ${currentStep}`;
+        feedback.textContent = `❌ Troppo presto! Cerca prima la vignetta n° ${currentStep}`;
       }
-    }
-
-    function resetSim() {
-      currentStep = 1;
-      document.querySelectorAll('.sim-panel').forEach(p => {
-        p.classList.remove('done', 'active', 'shake');
-        p.querySelector('.sim-step-badge').textContent = '?';
-        if (p.getAttribute('data-order') === '1') {
-          p.classList.add('active');
-        }
-      });
-      document.getElementById('simFeedback').textContent = "Tocca la vignetta n° 1";
     }
 
     function filterGenres(genre, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      document.querySelectorAll('.genre-card').forEach(card => {
+      const cards = document.querySelectorAll('.genre-card');
+      cards.forEach(card => {
         if (genre === 'all' || card.getAttribute('data-genre') === genre) {
           card.classList.remove('hidden');
-          card.style.animation = 'softFadeUp 0.3s ease';
+          card.style.animation = 'popIn 0.3s ease';
         } else {
           card.classList.add('hidden');
         }
       });
     }
 
-    function generatePass(type) {
-      const data = {
+    function showRecommendation(type) {
+      const resultBox = document.getElementById('quizResult');
+      const recommendations = {
         shonen: {
-          rank: "SHŌNEN",
-          title: "Profilo Shōnen",
-          desc: "Ti appassionano le storie dinamiche, il superamento dei limiti e il legame tra i personaggi.",
-          book: "Demon Slayer (Vol. 1) oppure My Hero Academia (Vol. 1)"
+          title: "Il tuo genere è lo SHŌNEN!",
+          text: "Ti consigliamo di iniziare con <strong>My Hero Academia</strong> o <strong>Demon Slayer</strong>: ritmo veloce, disegni spettacolari e zero noia."
         },
         dark: {
-          rank: "DARK / SEINEN",
-          title: "Profilo Dark Fantasy / Seinen",
-          desc: "Preferisci atmosfere più cupe, misteri e trame con colpi di scena.",
-          book: "Death Note (Vol. 1) oppure L'Attacco dei Giganti (Vol. 1)"
+          title: "Il tuo genere è il DARK FANTASY!",
+          text: "Ti consigliamo <strong>L'Attacco dei Giganti</strong> o <strong>Death Note</strong>: ti terranno incollato alle pagine fin dal primo volume."
         },
         isekai: {
-          rank: "ISEKAI",
-          title: "Profilo Isekai",
-          desc: "Ti incuriosiscono i mondi paralleli e le avventure con regole da gioco di ruolo.",
-          book: "Re:Zero (Vol. 1) oppure Sword Art Online (Vol. 1)"
+          title: "Il tuo genere è l'ISEKAI!",
+          text: "Ti consigliamo <strong>Vita da Slime</strong> o <strong>Sword Art Online</strong>: perfetti se ami i videogiochi e i mondi fantasy."
         },
-        spokon: {
-          rank: "SPOKON",
-          title: "Profilo Spokon",
-          desc: "Ti attirano le sfide sportive, l'impegno costante e il lavoro di squadra.",
-          book: "Haikyu!! (Vol. 1) oppure Blue Lock (Vol. 1)"
-        },
-        slice: {
-          rank: "SLICE OF LIFE",
-          title: "Profilo Slice of Life",
-          desc: "Apprezzi racconti più leggeri e ironici legati alla vita di tutti i giorni.",
-          book: "Spy x Family (Vol. 1)"
+        shojo: {
+          title: "Il tuo genere è lo SHŌJO!",
+          text: "Ti consigliamo <strong>Fruits Basket</strong> o <strong>Kimi ni Todoke</strong>: storie toccanti, divertenti e piene di emozioni."
         }
       };
 
-      const selected = data[type];
-      document.getElementById('passRank').textContent = selected.rank;
-      document.getElementById('passGenreTitle').textContent = selected.title;
-      document.getElementById('passDesc').textContent = selected.desc;
-      document.getElementById('passBook').textContent = selected.book;
-
-      const passCard = document.getElementById('mangaPass');
-      passCard.style.display = 'none';
-      void passCard.offsetWidth;
-      passCard.style.display = 'block';
+      const choice = recommendations[type];
+      resultBox.innerHTML = `<h3 style="margin-bottom:4px;">${choice.title}</h3><p style="margin:0; color:#111;">${choice.text}</p>`;
+      resultBox.style.display = 'block';
     }
   </script>
 </body>
